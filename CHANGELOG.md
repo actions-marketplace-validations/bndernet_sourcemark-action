@@ -2,7 +2,7 @@
 
 All notable changes to this action. The scanner has its own versions (input `version`).
 
-## v1.0.0 (unreleased)
+## v1.0.0 (2026-12-13)
 
 First release.
 

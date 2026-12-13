@@ -215,6 +215,7 @@ does not establish GDPR compliance by itself.
 - [Troubleshooting](docs/TROUBLESHOOTING.md)
 - [Security and data](docs/SECURITY.md): what leaves the runner, key handling, supply chain
 - [Changelog](CHANGELOG.md)
+- [Contributing](CONTRIBUTING.md)
 
 ## Versioning
 
