@@ -1,0 +1,29 @@
+# Recommended setup: default branch keeps Sourcemark current, pull requests are gated.
+# Secrets: SOURCEMARK_INGEST_TOKEN ("Default branch" access), SOURCEMARK_PR_TOKEN ("Pull request" access),
+# both from Sourcemark: Data model › Scanner access.
+name: sourcemark
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write # for the comment
+
+concurrency:
+  group: sourcemark-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  privacy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: bndernet/sourcemark-action@v1
+        with:
+          token: ${{ secrets.SOURCEMARK_INGEST_TOKEN }}
+          pull-request-token: ${{ secrets.SOURCEMARK_PR_TOKEN }}
+          version: ${{ vars.SOURCEMARK_VERSION || 'latest' }}
+          comment: on-drift

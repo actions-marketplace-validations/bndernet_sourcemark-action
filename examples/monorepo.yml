@@ -1,0 +1,32 @@
+# One Sourcemark code source per app, each with its own pair of keys.
+name: sourcemark
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  privacy:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: api
+            token: SOURCEMARK_API_TOKEN
+            pr-token: SOURCEMARK_API_PR_TOKEN
+          - app: web
+            token: SOURCEMARK_WEB_TOKEN
+            pr-token: SOURCEMARK_WEB_PR_TOKEN
+    steps:
+      - uses: actions/checkout@v4
+      - uses: bndernet/sourcemark-action@v1
+        with:
+          path: apps/${{ matrix.app }}
+          token: ${{ secrets[matrix.token] }}
+          pull-request-token: ${{ secrets[matrix.pr-token] }}
+          comment: on-drift

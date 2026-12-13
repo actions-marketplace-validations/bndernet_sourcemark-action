@@ -1,0 +1,28 @@
+# Report, never block: gates and incomplete scans become warnings; errors still fail.
+name: sourcemark
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  privacy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: bndernet/sourcemark-action@v1
+        id: sourcemark
+        with:
+          token: ${{ secrets.SOURCEMARK_INGEST_TOKEN }}
+          pull-request-token: ${{ secrets.SOURCEMARK_PR_TOKEN }}
+          fail-job: false
+          comment: on-drift
+      - name: Label pull requests with open privacy decisions
+        if: github.event_name == 'pull_request' && steps.sourcemark.outputs.drift-items != '0' && steps.sourcemark.outputs.drift-items != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr edit "${{ github.event.pull_request.number }}" --add-label "privacy review"

@@ -1,0 +1,19 @@
+# Nightly scan of the default branch with the newest scanner, so improvements reach Sourcemark without new commits.
+name: sourcemark-nightly
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  privacy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: bndernet/sourcemark-action@v1
+        with:
+          token: ${{ secrets.SOURCEMARK_INGEST_TOKEN }}
+          version: latest

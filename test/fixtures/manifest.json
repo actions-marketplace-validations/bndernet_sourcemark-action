@@ -1,0 +1,4 @@
+{"format":"scanner-manifest-1","systemId":"web","revision":7,"generatedAt":"2026-12-10T10:00:00Z","vocabularyVersion":"2026-11-23.76642968","baselineEstablishedAt":"2026-11-01T10:00:00Z",
+ "entities":[{"key":{"store":"prisma","namespace":"prisma","name":"User"},"previousNames":[],"status":"active",
+  "fields":[{"name":"id","decision":"not_personal","source":"human","decidedAt":"2026-11-01T10:00:00Z"},
+            {"name":"email","decision":"personal","category":"contact","source":"human","decidedAt":"2026-11-01T10:00:00Z"}]}]}

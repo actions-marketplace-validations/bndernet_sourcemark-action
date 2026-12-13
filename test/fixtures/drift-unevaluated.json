@@ -1,0 +1,33 @@
+{
+  "format": "scanner-drift-report-1",
+  "evaluated": false,
+  "manifest": {
+    "state": "unavailable"
+  },
+  "inventory": {
+    "vocabularyVersion": "2026-11-23.76642968",
+    "schemaScope": "complete"
+  },
+  "counts": {
+    "byKind": {
+      "ambiguous_identity": 0,
+      "needs_recategorisation": 0,
+      "new_entity_with_personal_field": 0,
+      "new_field_no_suggestion": 0,
+      "new_personal_field": 0,
+      "not_verifiable": 0,
+      "reconfirm": 0,
+      "removed_in_code": 0,
+      "suggestion_changed": 0
+    },
+    "awaitingDecision": 0
+  },
+  "items": [],
+  "gate": {
+    "failOn": [
+      "new-personal-field"
+    ],
+    "failed": false,
+    "failingItems": 0
+  }
+}

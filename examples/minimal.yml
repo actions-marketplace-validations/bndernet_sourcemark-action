@@ -1,0 +1,17 @@
+# Smallest working setup: one key, defaults for everything else.
+# With a single key, a "Pull request" access is the safe choice (it never changes the data manifest);
+# examples/recommended.yml uses one key of each kind.
+name: sourcemark
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  privacy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: bndernet/sourcemark-action@v1
+        with:
+          token: ${{ secrets.SOURCEMARK_INGEST_TOKEN }}

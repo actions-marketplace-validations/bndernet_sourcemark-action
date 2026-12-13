@@ -1,0 +1,311 @@
+name: Sourcemark privacy scan
+description: >-
+  Find the places in your code that store or send personal data, keep your GDPR data map in step with
+  every push, and stop pull requests that add personal fields nobody has decided on yet.
+author: Bnder
+branding:
+  icon: shield
+  color: green
+
+inputs:
+  token:
+    description: >-
+      Scanner key (smk1.…) of a "Default branch" access of the code source, created in Sourcemark (Set up the scanner,
+      or Data model › CI). Used on every event except pull requests. Pass it from a repository secret
+      (secrets.SOURCEMARK_INGEST_TOKEN), never as plain text. When empty, the environment variable
+      SOURCEMARK_INGEST_TOKEN is used if it is set.
+    required: false
+    default: ''
+  pull-request-token:
+    description: >-
+      Scanner key of a "Pull request" access (it uploads and compares but never registers fields in the data manifest).
+      Used on pull_request events instead of token. Recommended: secrets.SOURCEMARK_PR_TOKEN. Without it, pull requests
+      use token, and a default-branch access would register the pull request's new fields as "open" before review.
+    required: false
+    default: ''
+  mode:
+    description: >-
+      auto (default): `run` when a scanner key is available; on a pull request from a fork (which gets no secrets)
+      `scan`; otherwise fail and say that the key is missing.
+      run: scan, upload the findings and the declared data model to Sourcemark and compare with the data manifest.
+      Pull requests from forks never get secrets, so they are scanned locally.
+      scan: analyse locally only; nothing is uploaded and no key is needed.
+    required: false
+    default: auto
+  version:
+    description: >-
+      Scanner version to install, for example 0.1.20261212074842, or `latest`. Pin it for reproducible builds; the job
+      summary says when a newer version exists.
+    required: false
+    default: latest
+  path:
+    description: Directory to scan, relative to the workspace. Use one step per app for a monorepo, or `include`.
+    required: false
+    default: .
+  fail-on:
+    description: >-
+      Comma separated gate conditions that make the job fail (scanner exit status 4): new-personal-field,
+      new-entity-with-personal-field, suggestion-changed (these three compare with the data manifest),
+      schema-partial, schema-partial=fixable, write-coverage-under=high|medium. Empty: no gate.
+    required: false
+    default: new-personal-field,new-entity-with-personal-field
+  gate-on:
+    description: >-
+      pull-request (default): the manifest gates (new-personal-field, new-entity-with-personal-field,
+      suggestion-changed) apply to pull requests only; a default-branch run registers new fields as "open" and never
+      fails on them. The other gates apply everywhere. always: every gate applies to every event.
+    required: false
+    default: pull-request
+  manifest:
+    description: >-
+      Where the data manifest (the decisions made in Sourcemark) comes from: auto (read it from Sourcemark with the
+      scanner key; mode run only), off, or the path of a manifest file exported from the web app (works without a key,
+      for example on fork pull requests).
+    required: false
+    default: auto
+  require-manifest:
+    description: >-
+      true: fail (exit status 1) when the manifest cannot be used, instead of reporting that the manifest gates were
+      not evaluated.
+    required: false
+    default: 'false'
+  include:
+    description: Analyse only these relative paths (one per line or comma separated), e.g. one app and its packages.
+    required: false
+    default: ''
+  exclude:
+    description: Leave these relative paths out (one per line or comma separated).
+    required: false
+    default: ''
+  languages:
+    description: Analyse only these languages, comma separated (typescript, python, java). Default all.
+    required: false
+    default: ''
+  include-tests:
+    description: true also analyses test files (skipped by default).
+    required: false
+    default: 'false'
+  upload-snippets:
+    description: >-
+      true also uploads short redacted code excerpts around findings (mode run; needs a paid plan and the setting on
+      the code source in Sourcemark). Off by default.
+    required: false
+    default: 'false'
+  args:
+    description: Further scanner flags, appended as they are (quoted words are kept together), e.g. `--scan-timeout 20m`.
+    required: false
+    default: ''
+  api-base:
+    description: >-
+      Sourcemark API origin. Leave empty for the API the release was built for (production releases:
+      https://api.sourcemark.bnder.net).
+    required: false
+    default: ''
+  base-url:
+    description: Download location of the scanner releases.
+    required: false
+    default: https://cdn.bnder.net/scanner
+  installer:
+    description: >-
+      Path of a reviewed copy of the scanner installer (install.sh) committed to your repository, used instead of
+      downloading it from base-url. The installer carries the publisher key, so this pins the trust anchor.
+    required: false
+    default: ''
+  cache:
+    description: true keeps the installed scanner in the GitHub Actions cache, keyed by version and platform.
+    required: false
+    default: 'true'
+  summary:
+    description: true writes the result to the job summary.
+    required: false
+    default: 'true'
+  annotations:
+    description: >-
+      drift (default): annotate each change against the data manifest at its declaration in the code.
+      findings: also annotate findings with a personal-data hint (at most 40). none: no annotations.
+    required: false
+    default: drift
+  comment:
+    description: >-
+      Pull request comment with the result, updated in place on every run: false (default), true (always), or
+      on-drift (only when there are changes against the manifest or a gate failed; an earlier comment is updated
+      when they are resolved). Needs `permissions: pull-requests: write`.
+    required: false
+    default: 'false'
+  comment-id:
+    description: Tells comments of several Sourcemark steps in one pull request apart (e.g. one per app). Default from the job and path.
+    required: false
+    default: ''
+  github-token:
+    description: Token used for the pull request comment.
+    required: false
+    default: ${{ github.token }}
+  artifact:
+    description: true uploads the scan report, the explanation and the drift report as a workflow artifact.
+    required: false
+    default: 'true'
+  artifact-name:
+    description: Artifact name. Default sourcemark-<job>[-<path>]; set it in a matrix that scans the same path several times.
+    required: false
+    default: ''
+  artifact-retention-days:
+    description: Days to keep the artifact (1-90). Empty for the repository default.
+    required: false
+    default: ''
+  fail-on-incomplete:
+    description: true fails the job when the scan was incomplete (time or size budget, exit status 3).
+    required: false
+    default: 'true'
+  fail-job:
+    description: false only reports; the step never fails because of a gate or an incomplete scan (errors still fail).
+    required: false
+    default: 'true'
+
+outputs:
+  version:
+    description: Installed scanner version.
+    value: ${{ steps.resolve.outputs.version }}
+  fail-on:
+    description: The gate conditions that applied to this event (after gate-on).
+    value: ${{ steps.resolve.outputs.fail-on }}
+  mode:
+    description: run or scan, as decided.
+    value: ${{ steps.resolve.outputs.mode }}
+  exit-code:
+    description: Exit status of the scanner (0 passed, 1 error, 2 invalid usage, 3 incomplete, 4 gate not met).
+    value: ${{ steps.scan.outputs.exit-code }}
+  result:
+    description: passed, gate-failed, incomplete or error.
+    value: ${{ steps.report.outputs.result }}
+  findings:
+    description: Number of findings.
+    value: ${{ steps.report.outputs.findings }}
+  personal-findings:
+    description: Number of findings with a personal-data hint.
+    value: ${{ steps.report.outputs.personal-findings }}
+  code-scope:
+    description: Code analysis scope (complete, high, medium, low).
+    value: ${{ steps.report.outputs.code-scope }}
+  model-scope:
+    description: Model analysis scope (complete, partial, none).
+    value: ${{ steps.report.outputs.model-scope }}
+  drift-evaluated:
+    description: true when the scan was compared with the data manifest.
+    value: ${{ steps.report.outputs.drift-evaluated }}
+  drift-items:
+    description: Number of changes against the data manifest.
+    value: ${{ steps.report.outputs.drift-items }}
+  awaiting-decision:
+    description: Fields waiting for a decision in Sourcemark.
+    value: ${{ steps.report.outputs.awaiting-decision }}
+  gate-failed:
+    description: true when a --fail-on gate was not met.
+    value: ${{ steps.report.outputs.gate-failed }}
+  report-dir:
+    description: Folder with report.json, explain.json, drift.json and scanner.log.
+    value: ${{ steps.resolve.outputs.out-dir }}
+
+runs:
+  using: composite
+  steps:
+    - name: Resolve scanner version and mode
+      id: resolve
+      shell: bash
+      env:
+        INPUT_TOKEN: ${{ inputs.token }}
+        INPUT_PR_TOKEN: ${{ inputs.pull-request-token }}
+        INPUT_MODE: ${{ inputs.mode }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_GATE_ON: ${{ inputs.gate-on }}
+        INPUT_VERSION: ${{ inputs.version }}
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_BASE_URL: ${{ inputs.base-url }}
+        INPUT_ARTIFACT_NAME: ${{ inputs.artifact-name }}
+        INPUT_COMMENT_ID: ${{ inputs.comment-id }}
+        EVENT_HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+      run: '"$GITHUB_ACTION_PATH/scripts/resolve.sh"'
+
+    - name: Restore the scanner from the cache
+      if: inputs.cache == 'true'
+      id: cache
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ${{ steps.resolve.outputs.install-dir }}
+        key: ${{ steps.resolve.outputs.cache-key }}
+
+    - name: Install the Sourcemark scanner
+      shell: bash
+      env:
+        SM_VERSION: ${{ steps.resolve.outputs.version }}
+        SM_BASE_URL: ${{ inputs.base-url }}
+        SM_INSTALL_DIR: ${{ steps.resolve.outputs.install-dir }}
+        SM_BIN_DIR: ${{ steps.resolve.outputs.bin-dir }}
+        SM_INSTALLER: ${{ inputs.installer }}
+      run: '"$GITHUB_ACTION_PATH/scripts/install.sh"'
+
+    - name: Scan
+      id: scan
+      shell: bash
+      env:
+        INPUT_TOKEN: ${{ inputs.token }}
+        INPUT_PR_TOKEN: ${{ inputs.pull-request-token }}
+        SM_TOKEN_SOURCE: ${{ steps.resolve.outputs.token-source }}
+        SM_MODE: ${{ steps.resolve.outputs.mode }}
+        SM_ROOT: ${{ steps.resolve.outputs.root }}
+        SM_OUT: ${{ steps.resolve.outputs.out-dir }}
+        SM_FAIL_ON: ${{ steps.resolve.outputs.fail-on }}
+        INPUT_MANIFEST: ${{ inputs.manifest }}
+        INPUT_REQUIRE_MANIFEST: ${{ inputs.require-manifest }}
+        INPUT_INCLUDE: ${{ inputs.include }}
+        INPUT_EXCLUDE: ${{ inputs.exclude }}
+        INPUT_LANGUAGES: ${{ inputs.languages }}
+        INPUT_INCLUDE_TESTS: ${{ inputs.include-tests }}
+        INPUT_UPLOAD_SNIPPETS: ${{ inputs.upload-snippets }}
+        INPUT_ARGS: ${{ inputs.args }}
+        INPUT_API_BASE: ${{ inputs.api-base }}
+        SM_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+        SM_REPOSITORY: ${{ github.repository }}
+      run: '"$GITHUB_ACTION_PATH/scripts/scan.sh"'
+
+    - name: Report
+      id: report
+      if: always() && steps.scan.outputs.exit-code != ''
+      shell: bash
+      env:
+        SM_MODE: ${{ steps.resolve.outputs.mode }}
+        SM_OUT: ${{ steps.resolve.outputs.out-dir }}
+        SM_PATH: ${{ steps.resolve.outputs.path }}
+        SM_VERSION: ${{ steps.resolve.outputs.version }}
+        SM_LATEST: ${{ steps.resolve.outputs.latest }}
+        SM_EXIT_CODE: ${{ steps.scan.outputs.exit-code }}
+        SM_FAIL_ON: ${{ steps.resolve.outputs.fail-on }}
+        SM_GATES_DEFERRED: ${{ steps.resolve.outputs.gates-deferred }}
+        SM_MODE_REASON: ${{ steps.resolve.outputs.mode-reason }}
+        SM_API_BASE: ${{ inputs.api-base }}
+        SM_BASE_URL: ${{ inputs.base-url }}
+        INPUT_SUMMARY: ${{ inputs.summary }}
+        INPUT_ANNOTATIONS: ${{ inputs.annotations }}
+        INPUT_COMMENT: ${{ inputs.comment }}
+        SM_COMMENT_ID: ${{ steps.resolve.outputs.comment-id }}
+        SM_GITHUB_TOKEN: ${{ inputs.github-token }}
+        SM_PR_NUMBER: ${{ github.event.pull_request.number }}
+      run: node "$GITHUB_ACTION_PATH/scripts/report.mjs" || echo "::warning title=Sourcemark::The summary could not be written (is Node.js on this runner?). The scan result is unaffected."
+
+    - name: Upload the scan report
+      if: always() && inputs.artifact == 'true' && steps.scan.outputs.exit-code != ''
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: ${{ steps.resolve.outputs.artifact-name }}
+        path: ${{ steps.resolve.outputs.out-dir }}
+        if-no-files-found: ignore
+        retention-days: ${{ inputs.artifact-retention-days }}
+        include-hidden-files: false
+
+    - name: Result
+      if: always() && steps.scan.outputs.exit-code != ''
+      shell: bash
+      env:
+        SM_EXIT_CODE: ${{ steps.scan.outputs.exit-code }}
+        INPUT_FAIL_ON_INCOMPLETE: ${{ inputs.fail-on-incomplete }}
+        INPUT_FAIL_JOB: ${{ inputs.fail-job }}
+      run: '"$GITHUB_ACTION_PATH/scripts/result.sh"'

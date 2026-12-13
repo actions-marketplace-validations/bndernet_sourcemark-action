@@ -1,0 +1,19 @@
+# In a Debian container (self-hosted runners work the same way): install the tools the installer and summary need.
+name: sourcemark
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  privacy:
+    runs-on: ubuntu-latest
+    container: debian:bookworm-slim
+    steps:
+      - run: apt-get update -qq && apt-get install -y -qq --no-install-recommends ca-certificates curl openssl git nodejs >/dev/null
+      - uses: actions/checkout@v4
+      - uses: bndernet/sourcemark-action@v1
+        with:
+          token: ${{ secrets.SOURCEMARK_INGEST_TOKEN }}
+          pull-request-token: ${{ secrets.SOURCEMARK_PR_TOKEN }}
+          cache: false

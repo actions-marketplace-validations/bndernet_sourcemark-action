@@ -1,0 +1,27 @@
+# Open-source project: fork pull requests get no secrets, so they compare with a committed manifest export
+# (Sourcemark: Data model › Setup › Download manifest, saved as .sourcemark/manifest.json).
+name: sourcemark
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  privacy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Use the manifest of the base branch, so a pull request cannot change what it is compared with.
+      - name: Take the manifest from the base branch
+        if: github.event.pull_request.head.repo.fork
+        run: |
+          git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"
+          git show "FETCH_HEAD:.sourcemark/manifest.json" > "$RUNNER_TEMP/manifest.json"
+      - uses: bndernet/sourcemark-action@v1
+        with:
+          token: ${{ secrets.SOURCEMARK_INGEST_TOKEN }}
+          pull-request-token: ${{ secrets.SOURCEMARK_PR_TOKEN }}
+          manifest: ${{ github.event.pull_request.head.repo.fork && format('{0}/manifest.json', runner.temp) || 'auto' }}

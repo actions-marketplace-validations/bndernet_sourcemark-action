@@ -1,0 +1,89 @@
+name: test
+
+# Generated from apps/sourcemark-action in the Bnder monorepo; change it there.
+# Unit tests, shellcheck, actionlint, and real runs of the action against the published scanner on every supported
+# hosted runner.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '23 5 * * 1' # weekly: catches a scanner release that changes the results
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Renderer tests
+        run: node --test test/render.test.mjs
+      - name: Shell step tests
+        run: test/steps.test.sh
+      - name: shellcheck
+        run: shellcheck scripts/*.sh test/*.sh
+      - name: actionlint
+        run: docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:1.7.12 -color .github/workflows/*.yml examples/*.yml
+
+  e2e:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Gate fails on new personal fields (manifest file)
+        id: gate
+        uses: ./
+        with:
+          mode: scan
+          path: test/demo-repo
+          manifest: test/fixtures/manifest.json
+          gate-on: always
+          fail-job: false
+          artifact-name: sourcemark-e2e-gate-${{ matrix.os }}
+          annotations: none
+
+      - name: Local scan without manifest reports the gate as not evaluated
+        id: local
+        uses: ./
+        with:
+          mode: scan
+          path: test/demo-repo
+          gate-on: always
+          artifact: 'false'
+          summary: 'false'
+          annotations: none
+
+      - name: Check the outputs
+        env:
+          GATE: ${{ toJSON(steps.gate.outputs) }}
+          LOCAL: ${{ toJSON(steps.local.outputs) }}
+        run: |
+          node --input-type=module -e '
+            import assert from "node:assert/strict";
+            const gate = JSON.parse(process.env.GATE), local = JSON.parse(process.env.LOCAL);
+            console.log(gate, local);
+            assert.equal(gate.mode, "scan");
+            assert.equal(gate["exit-code"], "4");
+            assert.equal(gate.result, "gate-failed");
+            assert.equal(gate["gate-failed"], "true");
+            assert.equal(gate["drift-evaluated"], "true");
+            assert.ok(Number(gate["drift-items"]) >= 1, "drift items");
+            assert.ok(Number(gate["personal-findings"]) >= 1, "personal findings");
+            assert.match(gate.version, /^\d+\.\d+\.\d+$/);
+            assert.equal(local["exit-code"], "0");
+            assert.equal(local["drift-evaluated"], "false");
+            assert.equal(local["gate-failed"], "false");
+          '

@@ -1,0 +1,17 @@
+# Try it without a Sourcemark account: scan on the runner, upload nothing, read the job summary.
+name: sourcemark-local
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  privacy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: bndernet/sourcemark-action@v1
+        with:
+          mode: scan
+          fail-on: ''
+          annotations: findings

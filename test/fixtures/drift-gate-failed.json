@@ -1,0 +1,80 @@
+{
+  "format": "scanner-drift-report-1",
+  "evaluated": true,
+  "manifest": {
+    "state": "fresh",
+    "revision": 7
+  },
+  "inventory": {
+    "vocabularyVersion": "2026-11-23.76642968",
+    "schemaScope": "complete"
+  },
+  "counts": {
+    "byKind": {
+      "ambiguous_identity": 0,
+      "needs_recategorisation": 0,
+      "new_entity_with_personal_field": 0,
+      "new_field_no_suggestion": 0,
+      "new_personal_field": 3,
+      "not_verifiable": 0,
+      "reconfirm": 0,
+      "removed_in_code": 0,
+      "suggestion_changed": 0
+    },
+    "awaitingDecision": 0
+  },
+  "items": [
+    {
+      "kind": "new_personal_field",
+      "key": {
+        "store": "prisma",
+        "namespace": "prisma",
+        "name": "User"
+      },
+      "field": "birthDate",
+      "suggestion": "demographic",
+      "source": {
+        "file": "prisma/schema.prisma",
+        "line": 6
+      },
+      "writeState": "declared_no_write_observed"
+    },
+    {
+      "kind": "new_personal_field",
+      "key": {
+        "store": "prisma",
+        "namespace": "prisma",
+        "name": "User"
+      },
+      "field": "name",
+      "suggestion": "name",
+      "source": {
+        "file": "prisma/schema.prisma",
+        "line": 5
+      },
+      "writeState": "written"
+    },
+    {
+      "kind": "new_personal_field",
+      "key": {
+        "store": "prisma",
+        "namespace": "prisma",
+        "name": "User"
+      },
+      "field": "phone",
+      "suggestion": "contact",
+      "source": {
+        "file": "prisma/schema.prisma",
+        "line": 4
+      },
+      "writeState": "written"
+    }
+  ],
+  "gate": {
+    "failOn": [
+      "new-personal-field"
+    ],
+    "failed": true,
+    "failingItems": 3
+  }
+}

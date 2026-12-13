@@ -1,0 +1,411 @@
+{
+  "schemaVersion": 1,
+  "localOnly": true,
+  "codeScope": "complete",
+  "summary": {
+    "findings": 3,
+    "withPersonalDataHint": 3,
+    "bySinkKind": {
+      "database_write": 1,
+      "http_request": 1,
+      "log": 1
+    },
+    "callSites": 3,
+    "partlyFollowed": 3,
+    "fieldsMarkedApproximate": 1
+  },
+  "files": [
+    {
+      "file": "src/db.ts",
+      "findings": [
+        {
+          "language": "typescript",
+          "operationId": "21d566c5798ace3d2886723f799da8ca60f05c82fd5dcd509a4145fd2c0a4fcd",
+          "line": 4,
+          "column": 3,
+          "sink": {
+            "kind": "log",
+            "description": "Log output: data written to the application log"
+          },
+          "categories": [
+            "contact"
+          ],
+          "reasons": [
+            {
+              "category": "contact",
+              "basis": "parameter_name",
+              "text": "a parameter at src/db.ts:3 is named like contact details and flows here",
+              "origin": {
+                "file": "src/db.ts",
+                "line": 3,
+                "column": 30
+              },
+              "path": [
+                {
+                  "file": "src/db.ts",
+                  "line": 3,
+                  "kind": "source"
+                },
+                {
+                  "file": "src/db.ts",
+                  "line": 4,
+                  "kind": "join"
+                }
+              ]
+            }
+          ],
+          "notes": [
+            "Part of the data reaching this call could not be followed exactly; categories may be incomplete or too broad."
+          ]
+        },
+        {
+          "language": "typescript",
+          "operationId": "e9a519d5215f72e1f83ae34590a95b334432635390bbd1aef4380d9dd5731291",
+          "line": 5,
+          "column": 9,
+          "sink": {
+            "kind": "http_request",
+            "description": "HTTP request: data sent to another service (the scanner does not determine the host)"
+          },
+          "categories": [
+            "contact"
+          ],
+          "wholeObjectCategories": [
+            "contact"
+          ],
+          "wholeObjectReasons": [
+            {
+              "category": "contact",
+              "basis": "parameter_name",
+              "text": "a parameter at src/db.ts:3 is named like contact details and flows here",
+              "origin": {
+                "file": "src/db.ts",
+                "line": 3,
+                "column": 45
+              },
+              "path": [
+                {
+                  "file": "src/db.ts",
+                  "line": 3,
+                  "kind": "source"
+                },
+                {
+                  "file": "src/db.ts",
+                  "line": 5,
+                  "kind": "object"
+                }
+              ]
+            }
+          ],
+          "notes": [
+            "Part of the data reaching this call could not be followed exactly; categories may be incomplete or too broad."
+          ]
+        },
+        {
+          "language": "typescript",
+          "operationId": "9d3b223c3899ac6a2f83a636c2385ee3a50f08c4149860be65c9266586ddbcb9",
+          "line": 6,
+          "column": 10,
+          "sink": {
+            "kind": "database_write",
+            "provider": "prisma",
+            "operation": "create",
+            "description": "Database: Prisma, create a record"
+          },
+          "resource": {
+            "kind": "model",
+            "name": "user",
+            "digest": "16589ab628ef34d3ba2f28a3c5b183f940282b1ab54dc1db3ab3e9ea3b122b3e",
+            "known": true
+          },
+          "fields": [
+            {
+              "name": "email",
+              "keyDigest": "c6881e2a70b9dac532661288abf0569d911e0d270ea4016ddf0fc3ed03519072",
+              "categories": [
+                "contact"
+              ],
+              "dataDependency": "possible",
+              "precisionLoss": true,
+              "reasons": [
+                {
+                  "category": "contact",
+                  "basis": "parameter_name",
+                  "text": "a parameter at src/db.ts:3 is named like contact details and flows here",
+                  "origin": {
+                    "file": "src/db.ts",
+                    "line": 3,
+                    "column": 30
+                  },
+                  "path": [
+                    {
+                      "file": "src/db.ts",
+                      "line": 3,
+                      "kind": "source"
+                    },
+                    {
+                      "file": "src/db.ts",
+                      "line": 6,
+                      "kind": "object"
+                    }
+                  ]
+                },
+                {
+                  "category": "contact",
+                  "basis": "destination_name",
+                  "text": "the name of the stored field suggests contact details (name hint at the write)",
+                  "origin": {
+                    "file": "src/db.ts",
+                    "line": 6,
+                    "column": 10
+                  }
+                }
+              ]
+            },
+            {
+              "name": "name",
+              "keyDigest": "8f2585a6600895c94ff7a09af9191c88083aa46135257f49f9e805014253c865",
+              "categories": [
+                "name"
+              ],
+              "dataDependency": "possible",
+              "precisionLoss": true,
+              "reasons": [
+                {
+                  "category": "name",
+                  "basis": "destination_name",
+                  "text": "the name of the stored field suggests names (name hint at the write)",
+                  "origin": {
+                    "file": "src/db.ts",
+                    "line": 6,
+                    "column": 10
+                  }
+                }
+              ]
+            },
+            {
+              "name": "phone",
+              "keyDigest": "28c098ee9cab8c6ae0e840c5f9091add3535db08ce0534f3b88f0f2126f8fb6b",
+              "categories": [
+                "contact"
+              ],
+              "dataDependency": "possible",
+              "precisionLoss": true,
+              "reasons": [
+                {
+                  "category": "contact",
+                  "basis": "destination_name",
+                  "text": "the name of the stored field suggests contact details (name hint at the write)",
+                  "origin": {
+                    "file": "src/db.ts",
+                    "line": 6,
+                    "column": 10
+                  }
+                },
+                {
+                  "category": "contact",
+                  "basis": "parameter_name",
+                  "text": "a parameter at src/db.ts:3 is named like contact details and flows here",
+                  "origin": {
+                    "file": "src/db.ts",
+                    "line": 3,
+                    "column": 45
+                  },
+                  "path": [
+                    {
+                      "file": "src/db.ts",
+                      "line": 3,
+                      "kind": "source"
+                    },
+                    {
+                      "file": "src/db.ts",
+                      "line": 6,
+                      "kind": "object"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "categories": [
+            "contact",
+            "name"
+          ],
+          "notes": [
+            "Part of the data reaching this call could not be followed exactly; categories may be incomplete or too broad."
+          ]
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    "Code analysis scope: complete. Every requested file was analysed and no construct the code uses is known to be unsupported; this is still static analysis, not proof",
+    "typescript: 1 of 1 files analysed in full; 1 of 1 functions analysed (100 %); write/update/delete findings through Prisma 1 (before the findings below merge duplicates); no delete findings (a delete through a store, ORM call or SQL form the scanner does not model is not recognised); Prisma: 1 of 1 write/delete calls reported (100 %)",
+    "Call counts come from the findings (every call a finding points at) and from call shapes in the code (a pattern per store, with a check of the receiver): a call in a form no shape matches, and a call through a project wrapper, is not counted unless a finding points at it. A share never reads 100 % while a store of the same kind is used and not modelled. SQL statements are counted apart from calls: a statement that a reported call runs is in both figures.",
+    "Data flow: 3 of 3 findings reach their call partly through values the scanner could not follow (1 database writes, 1 HTTP requests, 1 log calls); the categories there may be incomplete or too broad (1 findings list fields marked \"approximate\"; --all repeats the note on each finding). A finding without this note is not proof that its data was followed completely: calls the scanner could not follow are counted below under what it could not see."
+  ],
+  "notAnalysed": [
+    "typescript: TS/JS: a module imported by a URL that names Firebase but is not an official Firebase CDN address (www.gstatic.com/firebasejs, esm.sh, cdn.skypack.dev, cdn.jsdelivr.net, unpkg.com) is not recognised as the Firebase SDK: Firestore writes through it are not analysed and not counted (reported by the analyzer for this scan). What to do: load the SDK from an official address or from the npm package, or review those places by hand",
+    "typescript: Prisma: the data of createMany that is a local array which starts empty and is only ever pushed to (and read) in its own function holds the rows pushed to it, and the write lists the keys of those rows; an array that is passed to another function, aliased, assigned again or spread, and a pushed value whose keys the scan cannot read, leave the payload unknown (no field is claimed); a client, delegate or repository kept in a plain object by one property assignment (models.hikers = prisma.hiker) is followed while that property name has exactly one writer in the scan and no computed or reflective write can reach the object, and a cast of a client the scan can follow to a project type (client as AppClient) keeps that client; a relation connect that sets a key declared to a person record (handler: { connect }) is hinted as a person identifier like the scalar key; a client a project function or accessor hands over in a resolved promise (return Promise.resolve(client), also .then(cb) of it) is the client it resolves to, awaited in place or through a const, while every value the promise can hold is the same client (two different values, a stub object or a promise the scan cannot read name no client) (the scanner found 1 write through it; imported in 1 file, e.g. src/db.ts:1)",
+    "typescript: Prisma: a column a write names itself (a literal key of data, or a key every visible caller passes) whose name is a personal-data category is listed as a personal field of that category without a loss flag even when the value reaches it through approximate flows (callers that merge, a possible dispatch, conditions); the category then rests on the column name alone and says nothing about what the value holds, and the other categories an approximate flow carries are not claimed; a key the code itself assigns to the payload object on some path (data.field = value in a branch) is named by the write and claimed that way (its presence is the doubt, not its name), while a key that only some callers pass, a key a declared type only lists and a payload object changed in any other way (Object.assign, a computed key) are not claimed that way (the scanner found 1 write through it; imported in 1 file, e.g. src/db.ts:1)",
+    "typescript: Prisma: a client reached through a class member (this.client, this.#db) is followed only when the member is set once, by its initializer or by one constructor assignment (from a visible new C(...) call or a client-typed parameter), and nothing else writes it; a class or function built in another module is followed when every visible call passes a client of one known origin (a module-level new PrismaClient(), also through require/module.exports, ESM default imports, a getter function over a module-level let that is reset to undefined, constructor option objects such as new C({ prisma }) and defaulted destructuring such as ({ prisma = getPrisma() } = {})); members assigned again, classes a container builds or whose call sites disagree, clients kept in maps, arrays or getters, and (a ?? b) without a recognised client are not followed. A client the code is only handed (a parameter, a destructured option, a member the constructor sets from one) with no construction in the scanned code is recognised structurally (recognition structural_api, client provenance not visible) when the call has the SDK's structure ({ data }, { create, update }, { where }) and exactly one scanned schema.prisma declares a model of the delegate's name (for Prisma 3 to 5 the schema's models are read by a line scanner); a parameter typed as another package's type, a visible caller that passes a local object, a class registered as a value and a service object named like a model are not recognised. A client is also taken from an awaited provider or accessor call (const db = await getDb(), a method or accessor, a singleton connect()), from a dynamic import of a project module (await import('./db'), also a destructured name or default), from a call whose declared return type is the SDK's client type (a provider typed Promise\u003cPrismaClient\u003e, container.resolve\u003cPrismaClient\u003e('db'): the declared type is then the evidence, the body is not read), from a const or a Promise-typed member annotated with the client type, and a model delegate is read from a destructured name (const { user } = await getDb()) and from a class member that holds it (constructor(private model) with new Repo(prisma.user) or super(prisma.user)) when every visible construction passes a delegate of the same proven client and model; a class built with delegates of several models, a class registered with a container, a delegate picked by a run-time key (prisma[this.modelName].create(…)), a provider typed by another package's type, a module that exports a plain object and a name that is also written on a project object are not followed, and the write call of the first two forms is listed as a write the scan could not attribute. A property a project interface or type literal declares with the client type (type Ctx = { prisma: PrismaClient }, ctx.prisma) is a declared, possible client while no write in the scan assigns a property of that name; req.app.locals.prisma and a container token without a type are not followed. A write call `\u003cholder\u003e.\u003cmodel\u003e.\u003cverb\u003e({ data })` (or `{ create, update }`, `{ where }`) whose holder the scan cannot prove a client (a context object, a callback parameter, an accessor's or helper's result, a deps object, a wrapper, a class a container builds, a member something else assigns) is reported with the receiver unproven (recognition structural_api, client provenance not visible) when exactly one scanned schema.prisma declares the model the delegate names; the model, never a field, is what the statement names. A holder that is provably something else is not reported: a literal, a constructed object or object literal, `this`, a client extension ($extends), a value of a library type that is no store, a project class, a value some visible caller, default, assignment or helper hands over that is a stand-in (a test double, a fake default, an object literal that lacks the delegate), or a declared type of another package; a model that two schemas or none declare stays a listed unresolved write site; a registry object that holds a delegate (const models = { user: prisma.user }) is read through its member; a client held in a cached promise chain (chain = chain ?? Promise.resolve(new PrismaClient()).then(connect)) and an accessor or getter that returns a model delegate are followed when every return names the same model of the same client; a client, pool, repository, model delegate or collection held by a class member is also read through an instance of the class (database.pool, this.db.client, repos.guests) while nothing else writes the member name, and a receiver typed by a framework instance (a name imported from a path of the project the scan does not resolve or from a package the manifest declares) or by an alias of a utility type over such a name keeps the structural reading of an untyped receiver, as the statement names the target (the scanner found 1 write through it; imported in 1 file, e.g. src/db.ts:1)",
+    "typescript: Prisma: the Prisma version found (@prisma/client 5.0.0 in package.json) is not a fixed, ^ or ~ 6.x or 7.x version, the only ones the scanner associates a schema for, so the schema was not associated with the client (reported by the analyzer for this scan). What to do: the scanner associates schemas only for Prisma 6 and 7 (found @prisma/client 5.0.0 in package.json); list the schema files per client in a .bnder-gdpr-scanner.json manifest at the scan root (see the Prisma adapter documentation)",
+    "typescript: Prisma: schema prisma/schema.prisma found, 0 of 1 reported Prisma writes associated with it; the other 1 carry no association, so their field lists come only from the code (fields the call does not name are not known) (the listed writes were not associated with the schema found). What to do: list the schema files per client in a .bnder-gdpr-scanner.json manifest at the scan root (see the Prisma adapter documentation)",
+    "typescript: the default scope analyses product code run by operators: scripts, jobs, command-line tools, importers, cron entries and workers are read like any other code (their log and HTTP calls are counted, named and not listed when the folder is named like developer tooling; their database writes are listed), and seed and sample-data scripts (seed/, seeds/, seed.*, populate*) are analysed too and named as seed data in the report, with factory, seeder and bootstrap code (initial_data.py, init_db.py, bootstrap management commands, fishery or typeorm-extension seeders; --include-seeds counts their writes as live again), which make no field written (coverage.analysedSeedFiles, the file's heading and the entry in the top findings), because what they write is data an operator loads and not necessarily what the product stores for its users; so are schema migrations and data backfills (migrations/, Alembic versions/, Flyway db/migration), named as migration data (coverage.analysedMigrationFiles) with their writes counted under their own class in the inventory (separatedSites.migration) and, for the files of a migration framework (Alembic revisions, Django, TypeORM, Knex, Sequelize, Flyway migrations), not exported as findings (owner rule: a migration runs once at deployment; --include-migrations exports them), a schema-only migration has nothing to read; what the default scope leaves out stays named with the flag that brings it back: test files, test-helper directories and mocks (--include-tests), developer-tool directories and minified or bundled files (--include-tooling), compiled JavaScript twins and build output, and, with --exclude-seeds or --exclude-migrations, the seed files or the migrations again"
+  ],
+  "notAnalysedDetails": [
+    {
+      "statement": "typescript: Prisma: schema prisma/schema.prisma found, 0 of 1 reported Prisma writes associated with it; the other 1 carry no association, so their field lists come only from the code (fields the call does not name are not known) (the listed writes were not associated with the schema found). What to do: list the schema files per client in a .bnder-gdpr-scanner.json manifest at the scan root (see the Prisma adapter documentation)",
+      "items": [
+        "src/db.ts:6"
+      ]
+    }
+  ],
+  "generalLimits": [
+    "typescript: not analysed in any program: calls without a statically known target; which deployed database a write reaches; type errors (code is analysed as written)"
+  ],
+  "generalLimitsUnused": [
+    "typescript: limits of stores declared or imported here that no code in this scan was found to use: a write that stores only null, a number, a boolean, an empty string or a constant that erases (deleted, [redacted], n/a, anonymous, withdrawn user, former member, a mask, deleted-\u003cid\u003e@example.invalid, a text built from an erasing literal and the row's own key) in a field is listed as a write of that field, and so is the anonymising UPDATE of a person's row: a personal-named column set to null, an empty string, an erasing string or the field-delete sentinel is a personal column the code writes, so it keeps the personal category its name carries in that row (the inventory of the personal columns an erasure routine touches is complete); that the value erases is not hidden, it is the erasure path below. A number or a boolean names no person and carries no category; a string constant that carries data (a seed or fixture value) is hinted like any other value; an erasing text built from other parts than the row's own key is hinted as before (TypeScript, Python, Java, Dart and SQL texts accept the row's own key inside an erasing string or concatenation, not any other value). In addition, an UPDATE that sets a personal-named column of a person's row (a model, table or collection named after a person role, or one whose columns carry a person's identity or a name qualified by a person word) to null, an empty string or an erasing string is reported as an erasure path of its entity, in the delete model's soft_delete kind, at the same site as the write: the rows stay stored, the criteria of the update are its selector (unknown where the call does not state them), the path claims no field of its own (the blanked fields are the fields of the write beside it), and it is not proof that the data was erased (other columns, copies and backups may still hold it); a mixed update lists its real-data fields and its blanked fields as the fields of one write and reports the erasure path once. Erasure path reported for Prisma update, updateMany and the update part of upsert, TypeORM repository and manager update, query-builder update chains and the save of a row the repository loaded (the properties assigned to it are the written columns), pg and psycopg UPDATE statements (also constant-only statements and SQL concatenations of an erasing literal and the row's own key), Django QuerySet.update and the save of a loaded row, SQLAlchemy update statements, Query.update and loaded rows, JPA setters of a loaded or managed entity, JPQL and JdbcTemplate/JDBC UPDATE statements, Drift update with a companion or customUpdate (also with literal assignments), and, as the delete of the key, SharedPreferences set to an erasing string. An erasing text that names the role of the person it replaces (Former landowner, Guide (removed), Deleted user) makes the row a person's whatever its table is called (TypeScript, Python and Drift), and an update that only sets a deletion flag (on any row, a person's or not; deleted_at = now(), is_deleted = true; a status text such as status = 'deleted' is no flag, a deactivation flag (active = false, enabled, disabled, inactive, suspended, blocked, banned, hidden) and archived are no deletion flag because deactivating or archiving a row is not erasing it, and a cleared flag or a value taken from input is none; an update that sets nothing but such a life-cycle flag is a known write of its field and no blind place; it is named on the delete state of the entity (delete.lifecycleFlagUpdates, state delete_state_unknown while no delete is found) because the scan cannot say whether it removes the row, and no delete is claimed for it) is reported as the erasure path of that row, with the criteria of the update as selector and the flag as no personal field (Prisma, TypeORM, pg, psycopg, Django, SQLAlchemy and Drift; the setters of a Java entity are not read as flags, and a Firestore document has no such kind). A literal SQL UPDATE in Python code (psycopg, SQLAlchemy text(), a Django cursor) that only marks the rows of a person's table as deleted (a column named deleted, removed, erased, anonymised, purged or tombstone, also with an is_ prefix or an _at, _on, _date or _flag suffix, that the statement itself sets to TRUE, 1, now() or CURRENT_TIMESTAMP) is reported as the same erasure path, with the update beside it listing the flag column as written; a flag set from a parameter, a flag of a table that is no person's, a column that is no deletion (is_premium) and a restore (deleted_at = NULL) are not. The update a Drift statement makes by writing back the copy of a row the code loaded (replace(row.copyWith(email: Value(null)))) is an erasure path when the copied columns blank personal columns of a person's row, and lists the row's other columns as the write of the whole row; a TypeORM entity the repository loaded and changed by Object.assign with a visible object literal (Object.assign(row, { email: null })) is read like assignments to it, while a request object or a variable of unknown content is not; revocation, cancellation, withdrawal, unsubscription and end-date flags (revoked_at, cancelled, unsubscribed, opted_out, consent_withdrawn_at, status set to a cancelled or revoked text) are plain writes, not erasure (pinned by the shared vectors); a column the database fills with a value it generates itself (SET reset_token = md5(random()::text), gen_random_uuid(), extract(epoch from now())) is hinted as a credential in a credential column of a person's row (pg, psycopg, JDBC) and carries no hint in any other column (a clock, a key). A payload a project helper builds (update(id, blanked())) and a flag it sets are read like the literal the helper returns when the value is a constant of the helper's own body; a value a parameter of the helper decides is the caller's and is not read. Firestore: a field set to null, an erasing string or the field-delete sentinel is listed as a write of that key with the personal category of its name (a write of the update kind); in addition (n13, owner decision 2026-11-01), an update or a merging set that clears keys this write names with a personal category (null, an empty or erasing string, an empty list literal, the field-delete sentinel, on every path: a branch choice only when both branches clear, a key no later spread can replace; on any collection, the category of the key in its row decides) is reported beside the write, at the same call, as a field-level erasure proof: a Firestore delete whose erasedFields name the cleared keys (formats 1.35/1.36), not a delete of the document and not counted as a delete of the collection; a replacing set, a create, a key only some paths write, a value from input, a non-null constant and a key that carries no personal category give none; the structured inventory states the erasure path of the collection (its delete figure counts the update as a soft delete, criteria unknown) for TypeScript and JavaScript when an update or a merging set blanks personal keys of a person's document (a collection named after a person role, or a role placeholder such as Guide (removed)) or sets a deletion flag (deletedAt, isDeleted); a payload a project helper builds is read like the literal it returns, a value a parameter decides is not, and a replacing set, a clock, a cleared flag, a deactivation flag and a blanked key of a collection that is no person's are not. ORM and SQL stores (n14, the same decision): an update of a row that is no person's that clears columns this write names with a personal category in that row (null, an empty or erasing string, an empty list literal, on every path: a branch choice only when both branches clear, a key no later spread can replace, the last plain assignment of a loaded row and never one inside a branch, loop or try) is reported beside the write, at the same call, as a field-level erasure proof: a soft_delete whose erasedFields name the cleared columns (formats 1.35/1.36), not counted as a delete of the entity (Prisma, TypeORM, Drizzle, pg, Django, SQLAlchemy, psycopg and JDBC; JPA setters and Drift are not read for it); the erasure path of a person's row is unchanged. Not reported as an erasure path (the update stays a write, never silently dropped): a persist or INSERT, a TypeORM save of an object literal or a constructed entity, a numeric or boolean value that is no deletion flag, a value taken from input, a row that is no person's, a value that erases only by its effect (a hash of a constant, a masking function of the database, a generated token) and an update whose value or target the analysis cannot read; a key column is hinted as a person's identifier by its name (member_id, author_id) or when the project declares it as a foreign key (SQL REFERENCES, Prisma @relation, TypeORM relations, Django and SQLAlchemy ForeignKey, JPA @ManyToOne, Drift references) to a model that carries a person's own identity (a name part, a birth date or an identity document number, or a model named after a person role); in TypeScript and JavaScript a declared target is also a person's when it holds a credential the vocabulary reads only on a person's row, or a contact channel and a password of its own without a host, port or URL, and TypeORM EntitySchema relations (many-to-one, owning one-to-one) declare keys like decorated entities; a key whose target is not declared in the scanned project (a plain id column without relation or DDL, schema files outside the scan), a key to a model whose own name says nothing (accounts) and a key whose declarations disagree are decided by the name alone; a key named after a person role (owner_id, customer_id) that the project declares (SQL REFERENCES, Prisma @relation, TypeORM relations, SQLAlchemy ForeignKey, Drift references, JDBC SQL) to a model that is by its own name an organisation, an object or a software component (teams, projects, categories) and holds no person's account is that row's id and carries no person hint, in the findings and in the declared model; in Python a Django key column written by its attribute (patron_id= for the relation patron) counts as that relation and is reported under the declared relation field (patron), the name a call that assigns the relation and the declared model use, and only where the model declares that relation, and a model and its own migration or DDL that both declare the key count as one declaration, while declarations that disagree decide nothing; the declared target decides in both directions: a target that names the organisation, farm, shop or venue it describes and holds no person (growers with farm_name, contact_email and phone) is no person record and the keys declared to it (grower_id) carry no person hint, a target that holds a contact card of its own role (pickup_hosts with host_name, host_email and host_phone) is a person record, and a card of another role on the row (bookings with customer_name and customer_email) is a reference to that person, so a key to it (booking_id) is none; a key to a target the project does not declare stays decided by its name alone (Firestore documents declare no targets), and a key declared to a table the scanner reads as a person only by a role word it does not know is missed; the key a Prisma relation operation sets (author: { connect }) and a key a Python call writes by keyword or attribute are hinted as a person's identifier when the declared relation targets a person record, also when the declaring model sits in another analysis chunk (Python); an identifier of one installation, browser or researcher (install_id, cookie_id, orcid_id) and the token a payment provider issues for a card (card_token) are hinted by name; Prisma: a subclass of the generated client (class X extends PrismaClient, also through another project class) is read for this.\u003cmodel\u003e writes and this.$executeRaw / $queryRaw; a subclass that assigns a member of its own instance (this.x = …) is not analysed; Prisma: a write whose payload names its field through a computed key (data: { [column]: value }) is reported as a write to its model with fields unknown; which field it changes is not known; Prisma: nested relation writes (create/connectOrCreate/createMany inside data) are read only where the relation payload is a literal and the schema names the related model; the others are not analysed; Prisma: extended clients ($extends) and clients returned by factories are not analysed; Prisma: raw SQL writes ($executeRaw, and $queryRaw with INSERT, UPDATE or DELETE) are read only where the statement text is literal (also through a project wrapper); the others are not analysed; personal-data hints follow the role of the row a field is written to, read from the model's or table's name and its sibling fields: secrets, keys and tokens of service, integration, webhook, connection, configuration and organisation rows, sender and reply mailboxes of mail or notification configurations and templates, an organisation's contact e-mail or phone, coordinates of vehicles, devices and assets, and notes or comments of process or object rows carry no hint, while a person's own row, a room or team password and a token that opens something for a person keep theirs; the same holds per kind of field: free text that documents a row (a comment, note, message or summary, also the body of a review, ticket, post, notification or feedback), an amount of money (price, fee, balance, cents), bare postal address parts (street, postal code), bare coordinates (lat, lng, gps), a reference or number named after a person role (customer_ref, guest_reference), the name of a client, sponsor or supplier, a business or contact mailbox (support_email, contact_email), a stored secret of a service and, in a key-value preference store, a token or key named after a third party or a thing (courier_api_key, orders_webhook_token) are hinted only on a person's own record (a person-role model, or the person's own identity beside the field: a name part, an e-mail address, a birth date), and a person who is only referenced by a key beside the field (reviewer_id, borrower_id) does not make the row hers, while a strong identifier (an e-mail address, a phone, a name part, a birth date, a payment instrument, the password of a person's row, a person's coordinates beside a person key) keeps its hint on every row; a row the scanner cannot place by its names is hinted by the field name alone (an amount of money is hinted only beside a person's own identity, also on such a row), and a model named unlike its role can be placed wrongly either way (a missing hint is no evidence that a field holds no personal data); in Python a mapped class, or a table the project declares, whose own columns carry a person's identity is also read as a person's row for the columns a write names, and a statement that names one column of an undeclared table is placed by that table's name alone; what the row holds decides beside its name: a model named after a role the vocabulary calls ambiguous (players, speakers, tenants) whose own fields carry a person's identity keeps the secrets of a person's row, a sign-up or mail token (unsubscribe, verify, confirm) is a credential on a person's row, a name qualified by a function word (badge, approver, coordinator, manager, guide) beside a person's identity is a name, a name and a channel that share one qualifier (rep_name with rep_email, host_name with host_phone) are a contact card of a person unless the qualifier names an organisation, a place, a thing, software or a shared mailbox, clinical measures and allergens count beside a person's identity, and access needs and direct-debit mandate references count anywhere; a row nothing of this holds stays without a hint, and the vocabulary is exact words, so a function word it does not list or a domain role it does not know is missed (a missing hint is no evidence that a field holds no personal data); one row decision for both directions: a row that names the organisation, farm, shop or venue it describes (company_name, farm_name, venue_name, trading_name) and holds no person (no name part, birth date, identity document, login, named contact person, contact card or person key beside it; a person-role model with only a bare name beside the organisation name stays undecided, and an address row is none) is that organisation's record, and a service, webhook, integration, gateway or machine row is the service's or machine's: the generic contact channel (contact_email, support_phone, on an organisation row also a bare e-mail or phone), the postal parts, notes, amounts and coordinates written to it carry no hint, while a bare e-mail or phone of a machine row keeps its hint (it may be its owner's) and a person word, an officer or a personal address qualifier on the name keeps it; the columns the project declares for the table (SQL schema files and migrations, Drift tables, the schema of a JDBC table, a Prisma, TypeORM, Django or SQLAlchemy model) are the row's context for that veto however few of them a statement names, in TypeScript and JavaScript, Python, Java (JDBC) and Dart (Drift), so that an UPDATE of two columns is decided like the INSERT of all of them, and a row whose declared columns say a person keeps the hint; a table the scanner cannot place by its names and columns is hinted by the field name alone; one decision per entity, applied at the finding: the declared model of the whole project (every analysis chunk, every declaration, the keys an untyped store was seen to write) decides what each field of an entity is, and the findings follow it: a field the declared model suggests a category for on a person's row (a note, a password hash, a photo, a key to a person record) that a finding names without one takes that category, never for a constant, for a key a type merely declares or for a whole-entity write nobody was seen to assign, and the name hint of a write on a row the declared model judges no person's (a venue's phone, a workshop's note) is withdrawn when the declared field has none, never for a secret, a person key or a special category; a row the scanner cannot join to one declared entity, or that is declared twice with different columns, keeps the hints of the analyzer, and an export without names (digests only) keeps them too; the same row decisions hold where the model sits in another analysis chunk (Python model files that a string-named relation or key declaration names are read as declaration context), a person's own picture or page URL (headshot_url, profile_url, website) is no evidence that a row is a service, a model named by a technical word (Host) is placed by the identity it holds, premises and equipment nouns (hut, kitchen, plot, workshop, kiosk, transmitter) and organisation nouns before a channel (publisher_email, hotel_contact_phone) name places and organisations, a pledge, donation, deposit, grant or claim row moves money and owns no contract amount, and a key-value preference key that names a place, an organisation or a piece of equipment before its field (bakery_contact_phone, lodge_location) is decided as that field of that row unless a person word or a self qualifier is part of it (my_company_phone, club_member_no); a noun the vocabulary does not list is placed by what its row holds: a person's identity on the row (a name part, a birth date, a login, a named contact person, a person key that does not merely audit the row, a residence qualifier) keeps it a person's, a person role, an agentive word (a noun ending in -ant, -ee, -ent, -er, -ian, -ist or -or) and the row of a person's own submission, purchase or delivery (registration, order, shipping details) hold a person's address, and two or more postal parts, or two or more sender, reply-to or support channels with no recipient, make a place card or a settings row whose channels, postal parts, name, text and amounts carry no hint (a table of persons named by an unknown noun with a postal address and no name part is placed as a place: a missing hint is no evidence that a field holds no personal data), while the integration or device secret of a device, operating-unit, partner or settings row, the text and health terms of an object beside its owner or keeper, and the nickname of a thing carry none; the vocabulary is exact words, so a place or organisation noun it does not list (a tasting room) is missed unless the shape of its row places it"
+  ],
+  "coverageGrade": "complete",
+  "declaredModel": {
+    "schemaScope": "complete",
+    "sources": [
+      "code",
+      "sql",
+      "migrations-readonly"
+    ],
+    "entities": [
+      {
+        "key": {
+          "store": "prisma",
+          "namespace": "prisma",
+          "name": "User"
+        },
+        "provider": "prisma",
+        "tier": "declared",
+        "physicalName": "User",
+        "physicalNameState": "derived",
+        "source": "prisma/schema.prisma:1",
+        "personRecord": "yes",
+        "personalHints": 4,
+        "writeCoverage": "prisma: 1 of 1 write calls reported, grade complete",
+        "blindSpots": {
+          "unattributedWriteSites": 0,
+          "unattributedDeleteSites": 0,
+          "unconnectedSqlStatements": 0,
+          "unreportedStoreCalls": 0,
+          "unreportedSetterUpdates": 0,
+          "unanalysedWriteForms": 0,
+          "unmodelledSqlClients": 0,
+          "unmodelledStoreCalls": 0,
+          "unanalysedFiles": 0,
+          "unreadLanguageFiles": 0,
+          "omittedFunctions": 0
+        },
+        "deletes": "no delete path found by this scan (blind spots: none counted; 1 of 1 prisma write calls found in the code became findings)",
+        "fields": [
+          {
+            "name": "birthDate",
+            "type": "DateTime",
+            "categories": [
+              "demographic"
+            ],
+            "categoryBasis": "field_name",
+            "state": "declared_no_write_observed",
+            "insertSites": 0,
+            "updateSites": 0,
+            "unknownPayloadSites": 0,
+            "text": "declared; no write found by this scan (blind spots: none counted; 1 of 1 prisma write calls found in the code became findings)"
+          },
+          {
+            "name": "email",
+            "type": "String",
+            "roles": [
+              "unique"
+            ],
+            "categories": [
+              "contact"
+            ],
+            "categoryBasis": "field_name",
+            "state": "written",
+            "insertSites": 1,
+            "updateSites": 0,
+            "unknownPayloadSites": 0,
+            "locations": [
+              "src/db.ts:6"
+            ],
+            "text": "written at 1 site (src/db.ts:6)"
+          },
+          {
+            "name": "id",
+            "type": "Int",
+            "roles": [
+              "primary_key",
+              "generated"
+            ],
+            "categories": [],
+            "state": "declared_no_write_observed",
+            "insertSites": 0,
+            "updateSites": 0,
+            "unknownPayloadSites": 0,
+            "text": "declared; no write found by this scan (blind spots: none counted; 1 of 1 prisma write calls found in the code became findings)"
+          },
+          {
+            "name": "name",
+            "type": "String",
+            "categories": [
+              "name"
+            ],
+            "categoryBasis": "entity_context",
+            "state": "written",
+            "insertSites": 1,
+            "updateSites": 0,
+            "unknownPayloadSites": 0,
+            "locations": [
+              "src/db.ts:6"
+            ],
+            "text": "written at 1 site (src/db.ts:6)"
+          },
+          {
+            "name": "phone",
+            "type": "String",
+            "categories": [
+              "contact"
+            ],
+            "categoryBasis": "field_name",
+            "state": "written",
+            "insertSites": 1,
+            "updateSites": 0,
+            "unknownPayloadSites": 0,
+            "locations": [
+              "src/db.ts:6"
+            ],
+            "text": "written at 1 site (src/db.ts:6)"
+          }
+        ]
+      }
+    ],
+    "coverage": [
+      {
+        "language": "typescript",
+        "store": "prisma",
+        "state": "complete",
+        "candidateFiles": 1,
+        "parsedFiles": 1,
+        "notParsed": [],
+        "notParsedTotal": 0,
+        "entities": 1,
+        "fields": 5,
+        "truncated": false,
+        "unresolvedSites": []
+      }
+    ],
+    "gaps": null,
+    "headline": "Declared data model: 1 entity, 5 fields (prisma 1). Model analysis scope: complete.",
+    "writeEvidence": "Write evidence for these 5 fields: 3 written; 0 written, fields unknown; 0 not determined; 2 no write found.",
+    "entityCount": 1,
+    "fieldCount": 5,
+    "relationLinkCount": 0
+  }
+}
