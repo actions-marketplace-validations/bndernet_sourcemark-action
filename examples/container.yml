@@ -11,7 +11,7 @@ jobs:
     container: debian:bookworm-slim
     steps:
       - run: apt-get update -qq && apt-get install -y -qq --no-install-recommends ca-certificates curl openssl git nodejs >/dev/null
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: bndernet/sourcemark-action@v1
         with:
           token: ${{ secrets.SOURCEMARK_INGEST_TOKEN }}

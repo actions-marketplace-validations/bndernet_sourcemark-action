@@ -70,7 +70,7 @@ jobs:
             token: SOURCEMARK_WEB_TOKEN
             pr-token: SOURCEMARK_WEB_PR_TOKEN
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: bndernet/sourcemark-action@v1
         with:
           path: apps/${{ matrix.app }}
@@ -148,7 +148,7 @@ jobs:
   privacy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: bndernet/sourcemark-action@v1
         with:
           token: ${{ secrets.SOURCEMARK_INGEST_TOKEN }}
@@ -218,7 +218,7 @@ jobs:
   privacy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: bndernet/sourcemark-action@v1
         with:
           token: ${{ github.event_name == 'merge_group' && secrets.SOURCEMARK_PR_TOKEN || secrets.SOURCEMARK_INGEST_TOKEN }}
@@ -241,7 +241,7 @@ jobs:
     container: debian:bookworm-slim
     steps:
       - run: apt-get update -qq && apt-get install -y -qq --no-install-recommends ca-certificates curl openssl git nodejs >/dev/null
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: bndernet/sourcemark-action@v1
         with:
           token: ${{ secrets.SOURCEMARK_INGEST_TOKEN }}

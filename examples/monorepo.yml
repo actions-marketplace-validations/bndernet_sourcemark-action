@@ -23,7 +23,7 @@ jobs:
             token: SOURCEMARK_WEB_TOKEN
             pr-token: SOURCEMARK_WEB_PR_TOKEN
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: bndernet/sourcemark-action@v1
         with:
           path: apps/${{ matrix.app }}

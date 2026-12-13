@@ -13,7 +13,7 @@ jobs:
   privacy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # Use the manifest of the base branch, so a pull request cannot change what it is compared with.
       - name: Take the manifest from the base branch
         if: github.event.pull_request.head.repo.fork
