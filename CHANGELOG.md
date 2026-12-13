@@ -2,6 +2,10 @@
 
 All notable changes to this action. The scanner has its own versions (input `version`).
 
+## v1.0.1 (2026-12-13)
+
+- Shorter action description, within the GitHub Marketplace limit of 125 characters. No change in behaviour.
+
 ## v1.0.0 (2026-12-13)
 
 First release.

@@ -1,7 +1,5 @@
 name: Sourcemark privacy scan
-description: >-
-  Find the places in your code that store or send personal data, keep your GDPR data map in step with
-  every push, and stop pull requests that add personal fields nobody has decided on yet.
+description: Find code that stores or sends personal data, keep your GDPR data map current, and gate PRs that add personal fields.
 author: Bnder
 branding:
   icon: shield
